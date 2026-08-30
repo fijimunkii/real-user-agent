@@ -6,6 +6,7 @@ let i = 0; // cycle inc
 let cache; // simple cache
 let lastUpdated; // cache invalidation
 const timeToUpdate = 1000 * 60 * 60 * 2; // 2 hours
+const robots = require('./robots');
 const count = 10; // how many user agents (10)
 const fallback = require('./ua');
 const https = require('https');
@@ -36,6 +37,7 @@ async function get() {
         data = JSON.parse(data);
         // data integrity
         data = data.filter(d => d.substr(0, 13) === 'Mozilla/5.0 (');
+        data = robots.filter(data);
         data = data.slice(0,count);
         if (data.length < count) {
           throw 'invalid data';

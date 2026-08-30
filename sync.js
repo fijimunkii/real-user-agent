@@ -1,6 +1,7 @@
 const count = 10; // how many user agents (10)
 const url = 'https://techblog.willshouse.com/2012/01/03/most-common-user-agents/';
 const cloudscraper = require('cloudscraper');
+const robots = require('./robots');
 const writeFile = require('util').promisify(require('fs').writeFile);
 const readFile = require('util').promisify(require('fs').readFile);
 const file = require('path').join(__dirname,'ua.json');
@@ -16,6 +17,7 @@ async function get() {
     data = JSON.parse(data).map(d => d.useragent);
     // data integrity
     data = data.filter(d => d.substr(0, 13) === 'Mozilla/5.0 (');
+    data = robots.filter(data);
     data = data.slice(0,count);
     if (data.length < count) {
       throw 'invalid data';
